@@ -10,8 +10,8 @@ const TESTIMONIOS = [
   ['Daniel Franco', 'Ingeniero civil', 'Lograron lo que muchos no podían, darle solución a mi asunto legal. Desde un principio me hablaron con la verdad, con expectativas reales y lo lograron.'],
 ];
 
-/* Logo del encabezado: solo después del inicio */
-const conLogo = () => $('#cab').classList.toggle('con-logo', scrollY > $('#inicio').offsetHeight * .55);
+/* Logo del encabezado: solo cuando el logo grande ya salió de la pantalla */
+const conLogo = () => $('#cab').classList.toggle('con-logo', $('.emblema').getBoundingClientRect().bottom < 90);
 addEventListener('scroll', conLogo, { passive: true }); addEventListener('resize', conLogo); conLogo();
 
 /* Servicios */
