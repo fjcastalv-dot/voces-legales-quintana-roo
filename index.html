@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voces Legales de Quintana Roo</title>
+<meta name="description" content="Revista jurídica de Quintana Roo. Lee en línea y descarga en PDF cada edición de Voces Legales.">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="cab" id="cab">
+  <nav aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#hemeroteca">Hemeroteca</a></nav>
+  <a class="marca" href="#inicio" aria-label="Voces Legales de Quintana Roo, ir al inicio"><img src="img/logo.webp" width="1100" height="219" alt=""></a>
+  <nav aria-label="Accesos"><a href="#revista">La revista</a><button class="btn" data-ultima></button></nav>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="hoja">Menú</button>
+</header>
+<nav class="hoja" id="hoja" aria-label="Menú"><a href="#inicio">Inicio</a><a href="#hemeroteca">Hemeroteca</a><a href="#revista">La revista</a><button class="btn" data-ultima></button></nav>
+
+<main>
+  <section class="coro" id="inicio">
+    <div class="caras" aria-hidden="true"></div>
+    <div class="caras luz" aria-hidden="true"></div>
+    <div class="lema">
+      <h1>Un año<span>dando voz</span></h1>
+      <p>A quienes fortalecen el Estado de Derecho en Quintana Roo</p>
+      <div class="acc"><button class="btn" data-ultima></button><a class="btn linea" href="#hemeroteca">Ver todas</a></div>
+    </div>
+    <canvas class="onda" id="onda" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="banda" id="hemeroteca">
+    <div class="ancho">
+      <div class="busca"><h2>Hemeroteca</h2>
+        <label for="q">Buscar por tema o persona<input id="q" type="search" placeholder="Por ejemplo, inteligencia artificial" autocomplete="off"></label></div>
+      <ul class="muro" id="muro"></ul>
+      <p id="nada" role="status" hidden>No hay ediciones con esa búsqueda. Prueba con otra palabra.</p>
+    </div>
+  </section>
+
+  <section class="banda crema" id="revista">
+    <div class="ancho dos">
+      <div class="aniv" data-r>
+        <button class="port" data-leer="aniversario" aria-label="Ver la edición de aniversario"><img src="ediciones/aniversario/001.webp" width="1100" height="1424" loading="lazy" alt="Portada de aniversario: un año dando voz"></button>
+        <span class="port"><img src="ediciones/aniversario/002.webp" width="1100" height="1424" loading="lazy" alt="Contraportada con rostros de quienes han participado en la revista"></span>
+      </div>
+      <div data-r>
+        <h2>Un año dando voz a quienes fortalecen el Estado de Derecho</h2>
+        <p class="texto">Voces Legales de Quintana Roo reúne en cada edición a personas juzgadoras, litigantes, académicas y servidoras públicas. Sus ideas, en lenguaje claro y al alcance de toda la comunidad.</p>
+        <button class="btn" data-leer="aniversario">Ver la edición de aniversario</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <img src="img/logo.webp" width="1100" height="219" alt="Voces Legales de Quintana Roo">
+    <nav aria-label="Pie de página"><a href="#inicio">Inicio</a><a href="#hemeroteca">Hemeroteca</a><a href="#revista">La revista</a></nav>
+    <small>© 2026 Voces Legales de Quintana Roo. Las opiniones de los artículos son responsabilidad de sus autoras y autores.</small>
+  </div>
+</footer>
+
+<dialog class="lector" id="lector" aria-labelledby="l-tit">
+  <header><b id="l-tit"></b><span id="l-sub"></span><button id="l-x">Cerrar</button></header>
+  <div class="mesa" id="mesa"><div class="pliego" id="pliego"></div></div>
+  <footer><button id="l-a">Anterior</button><span id="l-n" aria-live="polite"></span><button id="l-s">Siguiente</button><button id="l-z" aria-pressed="false">Ampliar</button><a class="btn" id="l-pdf" download>Descargar PDF</a></footer>
+</dialog>
+
+<script src="ediciones.js"></script>
+<script src="ediciones/edicion-9/texto.js"></script>
+<script src="sitio.js"></script>
+</body>
+</html>
