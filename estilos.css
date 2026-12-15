@@ -81,6 +81,18 @@ a{color:inherit;text-decoration:none}
 .aniv:hover .port:first-child{transform:translate(-8px,-8px)}.aniv:hover .port:last-child{transform:translate(8px,8px)}
 .texto{margin:26px 0 30px;font-size:clamp(17px,1.3vw,20px);max-width:44ch}
 
+/* El Colegio: la estatua sale de la sombra */
+.colegio{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,80px);min-height:min(calc(100svh - 64px),860px);padding-right:var(--lado);overflow:hidden;background:var(--negro)}
+.colegio .dama{position:absolute;left:0;top:0;width:calc(50% - 20px);height:100%;object-fit:cover;object-position:38% 0;--m:linear-gradient(90deg,#000 78%,transparent),linear-gradient(transparent,#000 5% 80%,transparent);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
+.js .colegio .dama[data-r]{opacity:1;translate:0;filter:brightness(.12);transition:filter 2.2s .15s var(--suave)}.js .colegio .dama.ve{filter:none}
+.colegio>div{grid-column:2;padding-block:clamp(50px,4vw,80px);max-width:780px}
+.lema-col{display:flex;align-items:center;gap:clamp(20px,2vw,36px)}.escudo{flex:none;width:clamp(140px,11.5vw,210px)}
+.colegio h2{color:#fff;font-size:clamp(26px,2.5vw,46px)}.colegio .texto{margin:26px 0 12px;max-width:none}
+.colegio li{padding:12px 0;border-top:1px solid #c9a56a44;font-size:clamp(16px,1.15vw,18.5px);line-height:1.45}.colegio li b{font-weight:600;color:var(--oro)}
+.colegio .btn{margin-top:26px;min-height:54px;padding-inline:34px;font-size:16px}
+.voz{margin-top:24px;font:500 clamp(16px,1.25vw,20px)/1.4 var(--titulo);color:var(--oro)}
+@media(max-width:900px){.colegio{grid-template-columns:1fr;gap:0;padding-right:0}.colegio .dama{position:static;width:100%;height:auto;aspect-ratio:1/1}.colegio>div{grid-column:1;padding:0 var(--lado) 80px;margin-top:-20px;position:relative}.lema-col{display:block}.escudo{width:160px;margin-bottom:26px}.colegio h2{font-size:clamp(28px,7.6vw,46px)}}
+
 /* Pie */
 .pie{background:#050506;padding:60px var(--lado) 34px}
 .pie .ancho{display:flex;flex-wrap:wrap;gap:30px 60px;justify-content:space-between;align-items:center}
