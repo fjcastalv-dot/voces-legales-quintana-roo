@@ -3,77 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Voces Legales de Quintana Roo</title>
-<meta name="description" content="Revista jurídica de Quintana Roo. Lee en línea y descarga en PDF cada edición de Voces Legales.">
-<meta name="theme-color" content="#0B0B0D">
+<title>Julieta Vargas Abogados</title>
+<meta name="description" content="Firma de abogados en Cancún con más de 17 años de experiencia. Servicios legales, corporativos y estratégicos.">
+<meta name="theme-color" content="#1C1C1C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="despacho.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="despacho">
 
 <header class="cab" id="cab">
-  <nav aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#hemeroteca">Hemeroteca</a></nav>
-  <a class="marca" href="#inicio" aria-label="Voces Legales de Quintana Roo, ir al inicio"><img src="img/logo.webp" width="1100" height="219" alt=""></a>
-  <nav aria-label="Accesos"><a href="#revista">La revista</a><button class="btn" data-ultima></button></nav>
+  <nav aria-label="Secciones"><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav>
+  <a class="marca" href="#inicio" aria-label="Julieta Vargas Abogados, ir al inicio"><img src="img/despacho/logo.webp" width="700" height="513" alt=""></a>
+  <nav aria-label="Revista"><a class="btn linea" href="revista.html">Revista Voces Legales de Quintana Roo</a></nav>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="hoja">Menú</button>
 </header>
-<nav class="hoja" id="hoja" aria-label="Menú"><a href="#inicio">Inicio</a><a href="#hemeroteca">Hemeroteca</a><a href="#revista">La revista</a><button class="btn" data-ultima></button></nav>
+<nav class="hoja" id="hoja" aria-label="Menú"><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a><a class="btn" href="revista.html">Revista Voces Legales de Quintana Roo</a></nav>
 
 <main>
-  <section class="coro" id="inicio">
-    <div class="caras" aria-hidden="true"></div>
-    <div class="caras luz" aria-hidden="true"></div>
-    <div class="lema">
-      <h1>Un año<span>dando voz</span></h1>
-      <p>A quienes fortalecen el Estado de Derecho en Quintana Roo</p>
-      <div class="acc"><button class="btn" data-ultima></button><a class="btn linea" href="#hemeroteca">Ver todas</a></div>
+  <section class="alto" id="inicio">
+    <svg class="emblema" viewBox="160 140 1347 720" aria-hidden="true">
+      <defs>
+        <pattern id="greca" x="793" y="165" width="80" height="55.1" patternUnits="userSpaceOnUse">
+          <path fill="#B19666" d="M0 0h8v55.1H0zM72 0h8v55.1h-8zM14 0h53v55.1H14z"/>
+          <path fill="none" stroke="#1C1C1C" stroke-width="3.2" d="M72 9.5H23.5v31H46V31M35 30v-8.5h22v31H8"/>
+        </pattern>
+      </defs>
+      <rect class="fuste" x="793" y="165" width="80" height="2204" fill="url(#greca)"/>
+      <g><g class="ala"><path d="M213 160H574A169 173 0 0 1 743 333V622A32 32 0 0 1 711 590V333A137 141 0 0 0 574 192H245A32 32 0 0 1 213 160Z"/><path d="M335 270H466A170 173 0 0 1 636 443V509A32 32 0 0 1 604 477V443A138 141 0 0 0 466 302H367A32 32 0 0 1 335 270Z"/></g><path class="plato" d="M178 442H494C440 478 385 496 336 496S232 478 178 442Z"/></g>
+      <g transform="translate(1667 0) scale(-1 1)"><g class="ala"><path d="M213 160H574A169 173 0 0 1 743 333V622A32 32 0 0 1 711 590V333A137 141 0 0 0 574 192H245A32 32 0 0 1 213 160Z"/><path d="M335 270H466A170 173 0 0 1 636 443V509A32 32 0 0 1 604 477V443A138 141 0 0 0 466 302H367A32 32 0 0 1 335 270Z"/></g><path class="plato" d="M178 442H494C440 478 385 496 336 496S232 478 178 442Z"/></g>
+    </svg>
+    <div class="dicho">
+      <h1>Planteamos objetivos reales y alcanzables para nuestros clientes</h1>
+      <p>Servicios legales, corporativos y estratégicos en Cancún.</p>
+      <div class="acc"><a class="btn" href="#contacto">Contáctanos</a><a class="btn linea" href="#servicios">Ver servicios</a></div>
     </div>
-    <canvas class="onda" id="onda" aria-hidden="true"></canvas>
   </section>
 
-  <section class="banda" id="hemeroteca">
+  <section class="firma" id="nosotros">
+    <figure><img src="img/despacho/julieta.webp" width="1400" height="1986" alt="Retrato de Julieta Vargas" loading="lazy"></figure>
+    <div>
+      <h2>Más de 17 años de experiencia práctica</h2>
+      <p class="guia">Somos una firma de abogados con un profundo conocimiento de las disposiciones legales aplicables en todas las áreas del derecho.</p>
+      <p>Asesoramos a nuestros clientes en administración e impartición de justicia, corporativo, mercantil, civil y otras especializaciones que nos ayudan a identificar oportunidades de negocio, optimizar procesos y lograr resultados exitosos.</p>
+      <p>Nuestro equipo de especialistas cuenta con amplia experiencia en materia civil, penal, administrativa y mercantil, entre otras.</p>
+    </div>
+  </section>
+
+  <section class="credo" id="credo">
+    <div><h2>Creemos en el bien común y en que todo es posible actuando con honestidad y rectitud</h2></div>
+  </section>
+
+  <section class="rueda" id="rueda" aria-label="Misión, visión y valores">
+    <div>
+      <article><h3>Misión</h3><p>Prestar soluciones legales integrales acordes a los criterios institucionales y superar las expectativas de nuestros clientes.</p></article>
+      <article><h3>Visión</h3><p>Ser una firma de prestigio y reconocimiento nacional e internacional, líder en su campo, en constante mejoramiento y desarrollo. Estar formada por colaboradores comprometidos, realizados personal y profesionalmente. Contar con la lealtad de nuestros clientes y con su plena satisfacción por nuestros servicios.</p></article>
+      <article><h3>Confianza</h3><p>Nos conducimos con calidad, honestidad y ética en todas y cada una de nuestras acciones.</p></article>
+      <article><h3>Credibilidad</h3><p>Cumplimos siempre los acuerdos que pactamos entre nosotros y con nuestros clientes.</p></article>
+      <article><h3>Resultados</h3><p>Nos concentramos en lograr los objetivos y metas individuales, de nuestros clientes y de la firma.</p></article>
+    </div>
+  </section>
+
+  <section class="banda" id="servicios">
+    <div class="ancho cabeza"><h2>Nuestros servicios</h2><p>Ofrecemos servicios a la medida de los requerimientos de nuestros clientes.</p></div>
+    <ul class="ancho templo" id="templo"></ul>
+  </section>
+
+  <section class="banda crema">
+    <div class="ancho metodo" id="metodo">
+      <div class="cabeza"><h2>Nuestra metodología</h2><p>Contamos con una amplia plantilla de profesionales altamente calificados, apasionados por la abogacía y comprometidos con el mayor esfuerzo en cada asunto.</p></div>
+      <div class="columna" aria-hidden="true"></div>
+      <ol>
+        <li><h3>Investigación</h3><p>Cada caso es una nueva oportunidad para poner a prueba nuestras capacidades.</p></li>
+        <li><h3>Estrategia</h3><p>Creamos soluciones integrales y sustentables a las problemáticas de nuestros clientes.</p></li>
+        <li><h3>Acción</h3><p>Implementamos nuestras estrategias, brindamos seguimiento personalizado y llegamos a la meta.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="banda" id="clientes">
+    <div class="ancho voz">
+      <div><h2>Nuestros clientes nos respaldan</h2><div class="quien" id="quien" role="group" aria-label="Elegir testimonio"></div></div>
+      <blockquote id="cita" aria-live="polite"></blockquote>
+    </div>
+  </section>
+
+  <section class="puente" id="revista">
+    <div class="abanico" aria-hidden="true">
+      <img src="ediciones/aniversario/001.webp" width="1100" height="1424" alt="" loading="lazy">
+      <img src="ediciones/edicion-9/001.webp" width="1200" height="1553" alt="" loading="lazy">
+      <img src="ediciones/edicion-10/001.webp" width="1200" height="1552" alt="" loading="lazy">
+    </div>
+    <div>
+      <h2><img src="img/logo.webp" width="1100" height="219" alt="Revista Voces Legales de Quintana Roo" loading="lazy"></h2>
+      <p>Nuestra revista reúne en cada edición a personas juzgadoras, litigantes, académicas y servidoras públicas. Sus ideas, en lenguaje claro y al alcance de toda la comunidad.</p>
+      <a class="btn" href="revista.html">Entrar a la revista</a>
+    </div>
+  </section>
+
+  <section class="banda crema">
     <div class="ancho">
-      <div class="busca"><h2>Hemeroteca</h2>
-        <label for="q">Buscar por tema o persona<input id="q" type="search" placeholder="Por ejemplo, inteligencia artificial" autocomplete="off"></label></div>
-      <ul class="muro" id="muro"></ul>
-      <p id="nada" role="status" hidden>No hay ediciones con esa búsqueda. Prueba con otra palabra.</p>
+      <div class="cabeza"><h2>Alianzas estratégicas</h2><p>Como parte de nuestra contribución a la sociedad, somos integrantes de estas agrupaciones y organismos.</p></div>
+      <div class="alianzas">
+        <article><img src="img/despacho/concaam.webp" width="420" height="420" alt="" loading="lazy"><div><h3>Confederación de Colegios y Asociaciones de Abogados de México, A.C., Delegación Quintana Roo</h3><p>Organismo sin fines de lucro que tiene por objeto la ordenación del ejercicio de las actividades profesionales y servir a la sociedad de la que proviene, fundándose en la honestidad, la razón, el derecho y la justicia. Participamos desde la Presidencia de este organismo.</p></div></article>
+        <article><img src="img/despacho/ccme.webp" width="225" height="224" alt="" loading="lazy"><div><h3>Consejo Coordinador de Mujeres Empresarias, Capítulo Quintana Roo</h3><p>Organismo empresarial conformado para contribuir en el mejoramiento de las condiciones empresariales de las mujeres. Tenemos participación desde el comité de vinculación institucional de este organismo.</p></div></article>
+      </div>
     </div>
   </section>
 
-  <section class="banda crema" id="revista">
-    <div class="ancho dos">
-      <div class="aniv" data-r>
-        <button class="port" data-leer="aniversario" aria-label="Ver la edición de aniversario"><img src="ediciones/aniversario/001.webp" width="1100" height="1424" loading="lazy" alt="Portada de aniversario: un año dando voz"></button>
-        <span class="port"><img src="ediciones/aniversario/002.webp" width="1100" height="1424" loading="lazy" alt="Contraportada con rostros de quienes han participado en la revista"></span>
+  <section class="banda" id="contacto">
+    <div class="ancho trato">
+      <div>
+        <h2>Siempre será un placer atenderte</h2>
+        <dl>
+          <div><dt>Correo</dt><dd><a href="mailto:info@julietavargas.com">info@julietavargas.com</a></dd></div>
+          <div><dt>Teléfonos</dt><dd><a href="tel:+529986884453">998 688 4453</a><a href="tel:+529986889981">998 688 9981</a></dd></div>
+          <div><dt>Oficina</dt><dd>Blvd. Puerto Cancún, Centro Corporativo Diomeda, oficina 502B, quinto nivel, Puerto Cancún, 77500 Cancún, Q.R.<a href="https://www.google.com/maps/search/?api=1&query=Centro%20Corporativo%20Diomeda%20Puerto%20Canc%C3%BAn" target="_blank" rel="noopener">Ver en el mapa</a></dd></div>
+          <div><dt>Horario</dt><dd>Lunes a viernes, 8:00 a 18:00<br>Sábado, 8:00 a 13:00<br>Domingo, cerrado</dd></div>
+        </dl>
       </div>
-      <div data-r>
-        <h2>Un año dando voz a quienes fortalecen el Estado de Derecho</h2>
-        <p class="texto">Voces Legales de Quintana Roo reúne en cada edición a personas juzgadoras, litigantes, académicas y servidoras públicas. Sus ideas, en lenguaje claro y al alcance de toda la comunidad.</p>
-        <button class="btn" data-leer="aniversario">Ver la edición de aniversario</button>
-      </div>
+      <form id="forma">
+        <label>Nombre<input name="nombre" autocomplete="name" required></label>
+        <label>Correo electrónico<input name="correo" type="email" autocomplete="email" required></label>
+        <label>Mensaje<textarea name="mensaje" rows="5" required></textarea></label>
+        <button class="btn">Preparar correo</button>
+        <p id="aviso" role="status">Se abrirá tu programa de correo con el mensaje listo para enviar.</p>
+      </form>
     </div>
   </section>
 </main>
 
 <footer class="pie">
   <div class="ancho">
-    <img src="img/logo.webp" width="1100" height="219" alt="Voces Legales de Quintana Roo">
-    <nav aria-label="Pie de página"><a href="#inicio">Inicio</a><a href="#hemeroteca">Hemeroteca</a><a href="#revista">La revista</a></nav>
-    <small>© 2026 Voces Legales de Quintana Roo. Las opiniones de los artículos son responsabilidad de sus autoras y autores.</small>
+    <img src="img/despacho/logo.webp" width="700" height="513" alt="Julieta Vargas Abogados" loading="lazy">
+    <p>No solo es talento, es trabajo en equipo y resultados lo que tu negocio necesita.</p>
+    <nav aria-label="Pie de página"><a href="revista.html">Revista Voces Legales</a><a href="https://www.facebook.com/JulietaVargasAbogados" target="_blank" rel="noopener">Facebook</a><a href="https://julietavargas.com/privacidad/" target="_blank" rel="noopener">Políticas de privacidad</a></nav>
+    <small>© 2026 Julieta Vargas Abogados</small>
   </div>
 </footer>
 
-<dialog class="lector" id="lector" aria-labelledby="l-tit">
-  <header><b id="l-tit"></b><span id="l-sub"></span><button id="l-x">Cerrar</button></header>
-  <div class="mesa" id="mesa"><div class="pliego" id="pliego"></div></div>
-  <footer><button id="l-a">Anterior</button><span id="l-n" aria-live="polite"></span><button id="l-s">Siguiente</button><button id="l-z" aria-pressed="false">Ampliar</button><a class="btn" id="l-pdf" download>Descargar PDF</a></footer>
-</dialog>
-
-<script src="ediciones.js"></script>
-<script src="ediciones/edicion-9/texto.js"></script>
-<script src="sitio.js"></script>
+<script src="comun.js"></script>
+<script src="despacho.js"></script>
 </body>
 </html>

@@ -1,5 +1,3 @@
-const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
-const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pagina = (ed, n) => `ediciones/${ed.id}/${String(n).padStart(3, '0')}.webp`;
 
 /* Los botones de lectura llevan a la edición completa más reciente */
@@ -31,18 +29,6 @@ $('#q').addEventListener('input', ev => {
   });
   $('#nada').hidden = hay > 0;
 });
-
-/* Aparición al bajar */
-const revela = () => $$('[data-r]:not(.ve)').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && r.top < innerHeight * .94) e.classList.add('ve'); });
-let espera = 0;
-addEventListener('scroll', () => { $('#cab').classList.toggle('baja', scrollY > 40); espera ||= setTimeout(() => { espera = 0; revela(); }, 80); }, { passive: true });
-addEventListener('resize', revela); addEventListener('load', revela); revela();
-
-/* Menú móvil */
-const menu = abre => { $('#hoja').classList.toggle('abre', abre); $('#menu').setAttribute('aria-expanded', abre); $('#menu').textContent = abre ? 'Cerrar' : 'Menú'; };
-$('#menu').onclick = () => menu(!$('#hoja').classList.contains('abre'));
-$('#hoja').onclick = e => { if (e.target.closest('a,button')) menu(false); };
-addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
 /* Lector */
 const lector = $('#lector'); let ed, pag = 0, total = 0;
@@ -78,22 +64,14 @@ $('#pliego').onclick = () => { if (!deslizo) alterna(); deslizo = false; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-leer]'); if (b) leer(b.dataset.leer, +(b.dataset.pag ?? 1)); });
 
 /* Inicio: la luz sigue al cursor; sin cursor, recorre sola los rostros */
-const coro = $('#inicio'), onda = $('#onda');
-let luz = null, meta = null, energia = .35, ultimoMov = -1e9;
-coro.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = coro.getBoundingClientRect(); meta = [e.clientX - r.left, e.clientY - r.top]; ultimoMov = performance.now(); energia = Math.min(1, energia + .02); }, { passive: true });
+const coro = $('#inicio');
+let luz = null, meta = null, ultimoMov = -1e9;
+coro.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = coro.getBoundingClientRect(); meta = [e.clientX - r.left, e.clientY - r.top]; ultimoMov = performance.now(); }, { passive: true });
 function cuadro(t) {
   if (!quieto) requestAnimationFrame(cuadro);
   const w = coro.clientWidth, h = coro.clientHeight; if (scrollY > h) return;
   if (t - ultimoMov > 3500) meta = [w * (.5 + .4 * Math.cos(t * .00032)), h * (.47 + .34 * Math.sin(t * .00051))];
   luz ??= [...meta]; luz[0] += (meta[0] - luz[0]) * .09; luz[1] += (meta[1] - luz[1]) * .09;
   coro.style.setProperty('--mx', luz[0] + 'px'); coro.style.setProperty('--my', luz[1] + 'px');
-  energia += (.35 - energia) * .03;
-  const a = onda.clientWidth, b = onda.clientHeight, d = Math.min(2, devicePixelRatio);
-  if (onda.width !== Math.round(a * d)) { onda.width = Math.round(a * d); onda.height = b * d; }
-  const g = onda.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, a, b); g.fillStyle = '#C9A56A';
-  for (let x = 4; x < a; x += 9) {
-    const k = Math.abs(Math.sin(x * .011 + t * .0011) * Math.sin(x * .037 - t * .0017) * Math.cos(x * .0043 + t * .0005)), y = Math.min(b, 2 + k * b * 1.38 * energia);
-    g.globalAlpha = .45 + k * .55; g.fillRect(x, (b - y) / 2, 2.5, y);
-  }
 }
 requestAnimationFrame(cuadro);
