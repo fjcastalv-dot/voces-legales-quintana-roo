@@ -57,7 +57,7 @@
 
 /* Ventana a la biblioteca: la foto queda fija en la pantalla y la franja pasa sobre ella.
    Imagen fija recortada, en lugar de background-attachment:fixed, que no funciona en iPhone. */
-.ventana{position:relative;display:grid;place-items:center;height:clamp(320px,48svh,480px);padding:30px var(--lado);text-align:center;clip-path:inset(0);background:#14120f}
+.ventana{position:relative;display:grid;place-items:center;height:clamp(390px,60svh,600px);padding:30px var(--lado);text-align:center;clip-path:inset(0);background:#14120f}
 .ventana img{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;object-fit:cover;object-position:50% 45%}
 .ventana::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 50%,#16131094,#16131045)}
 .despacho .ventana h2{position:relative;z-index:1;color:#fff;font-size:clamp(44px,6.4vw,118px);line-height:1.02;max-width:11em;text-shadow:0 2px 30px #0009}
