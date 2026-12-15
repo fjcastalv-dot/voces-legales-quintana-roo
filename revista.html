@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Montserrat:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="estilos.css?v=295ce9f0">
+<link rel="stylesheet" href="estilos.css?v=42b0f608">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -87,13 +87,13 @@
 
 <dialog class="lector" id="lector" aria-labelledby="l-tit">
   <header><b id="l-tit"></b><span id="l-sub"></span><button id="l-x">Cerrar</button></header>
-  <div class="mesa" id="mesa"><div class="pliego" id="pliego"></div></div>
-  <footer><button id="l-a">Anterior</button><span id="l-n" aria-live="polite"></span><button id="l-s">Siguiente</button><button id="l-z" aria-pressed="false">Ampliar</button><a class="btn" id="l-pdf" download>Descargar PDF</a></footer>
+  <div class="mesa" id="mesa"><div class="pliego" id="pliego"></div><div class="lupa" id="lupa" hidden><img alt=""></div><p class="pista" aria-hidden="true">Desliza para pasar de página. Toca dos veces para ampliar.</p></div>
+  <footer><button id="l-a">Anterior</button><input type="range" id="l-r" min="1" value="1" aria-label="Ir a la página"><span id="l-n" aria-live="polite"></span><button id="l-s">Siguiente</button><button id="l-z" aria-pressed="false">Ampliar</button><a class="btn" id="l-pdf" download>Descargar PDF</a></footer>
 </dialog>
 
-<script src="ediciones.js?v=82b4431e"></script>
+<script src="ediciones.js?v=0688f42f"></script>
 <script src="ediciones/edicion-9/texto.js"></script>
 <script src="comun.js?v=8a7a693c"></script>
-<script src="revista.js?v=d894dd84"></script>
+<script src="revista.js?v=1e482a9d"></script>
 </body>
 </html>

@@ -32,6 +32,14 @@ const cita = i => {
 };
 $('#quien').addEventListener('click', e => { const b = e.target.closest('button'); if (b) cita(+b.dataset.i); }); cita(0);
 
+/* En el celular cada testimonio es una tarjeta que se desliza, con su nombre junto a la cita */
+const tira = $('#voces');
+tira.innerHTML = TESTIMONIOS.map(([n, c, t]) => `<li><p${t.length < 170 ? ' class="corta"' : ''}>${t}</p><div><b>${n}</b>${c}</div></li>`).join('');
+$('#avance').innerHTML = TESTIMONIOS.map(([n], i) => `<button aria-label="Testimonio de ${n}" data-i="${i}"></button>`).join('');
+const avance = () => { const c = [...tira.children], m = tira.scrollLeft + tira.clientWidth / 2, d = c.map(l => Math.abs(l.offsetLeft - tira.offsetLeft + l.offsetWidth / 2 - m)), k = d.indexOf(Math.min(...d)); $$('#avance button').forEach((b, i) => b.setAttribute('aria-current', i === k)); };
+tira.addEventListener('scroll', avance, { passive: true }); addEventListener('resize', avance); avance();
+$('#avance').onclick = e => { const b = e.target.closest('button'); if (b) { const l = tira.children[b.dataset.i]; tira.scrollTo({ left: l.offsetLeft - tira.offsetLeft - (tira.clientWidth - l.offsetWidth) / 2, behavior: quieto ? 'instant' : 'smooth' }); } };
+
 /* Metodología y abanico de portadas, al ritmo del desplazamiento */
 const base = $('.columna'), llena = document.createElement('div'); llena.className = 'llena'; llena.setAttribute('aria-hidden', 'true'); base.after(llena);
 const pasos = $$('#metodo li'), abanico = $('.abanico');
