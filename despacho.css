@@ -120,5 +120,14 @@ form input:focus,form textarea:focus{outline:0;border-color:#fff;box-shadow:0 1p
 #aviso{font-size:15.5px;color:#c9c1b3}
 @media(max-width:900px){.trato{grid-template-columns:1fr}}@media(max-width:560px){.trato dl div{grid-template-columns:1fr;gap:4px}}
 
+/* Al saltar a un apartado, su fondo llega hasta arriba y el título queda libre del encabezado */
+.despacho .banda[id]{scroll-margin-top:-64px;padding-top:clamp(118px,9vw,140px)}
+
+/* Redes sociales */
+.redes{display:flex;flex-wrap:wrap;gap:12px}.redes svg{width:24px;height:24px;flex:none}
+:is(.hoja,.pie) .redes a{display:grid;place-items:center;width:50px;height:50px;padding:0;color:var(--oro);box-shadow:inset 0 0 0 1px var(--dorado);transition:background .3s,color .3s}
+:is(.hoja,.pie) .redes a:hover{background:var(--dorado);color:#14110b}
+.hoja .redes{justify-content:center;margin-top:26px}
+.trato dd.redes{gap:6px 28px}.trato dd.redes a{display:inline-flex;align-items:center;gap:10px;margin:0;min-height:40px}.trato dd.redes svg{color:var(--oro)}
 .despacho .pie{background:#141413}.despacho .pie img{width:170px}.despacho .pie p{flex:1 1 300px;max-width:34ch;font-size:20px;font-weight:300;line-height:1.4}
 .despacho .pie small{font-size:15px}
