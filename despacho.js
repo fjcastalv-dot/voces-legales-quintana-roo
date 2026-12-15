@@ -10,6 +10,10 @@ const TESTIMONIOS = [
   ['Daniel Franco', 'Ingeniero civil', 'Lograron lo que muchos no podían, darle solución a mi asunto legal. Desde un principio me hablaron con la verdad, con expectativas reales y lo lograron.'],
 ];
 
+/* Logo del encabezado: solo después del inicio */
+const conLogo = () => $('#cab').classList.toggle('con-logo', scrollY > $('#inicio').offsetHeight * .55);
+addEventListener('scroll', conLogo, { passive: true }); addEventListener('resize', conLogo); conLogo();
+
 /* Servicios */
 const templo = $('#templo');
 templo.innerHTML = SERVICIOS.map(([t, f, d]) => `<li><img src="img/despacho/${f}.webp" alt="" loading="lazy"><button aria-expanded="false"><b>${t}</b><span>${d}</span></button></li>`).join('');
