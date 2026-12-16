@@ -5,30 +5,12 @@ const ultima = EDICIONES.find(e => e.pdf) ?? EDICIONES[0];
 $$('[data-ultima]').forEach(b => { b.textContent = `Leer ${ultima.num.replace('Edición', 'edición')}`; b.dataset.leer = ultima.id; });
 
 /* Hemeroteca */
-const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-$('#muro').innerHTML = EDICIONES.map((e, i) => `<li data-r data-id="${e.id}" style="--i:${i % 4}">
+$('#muro').innerHTML = EDICIONES.map((e, i) => `<li data-r style="--i:${i % 4}">
   <button class="port" data-leer="${e.id}" aria-label="${e.pdf ? 'Leer' : 'Ver'} ${e.num}: ${e.titulo}"><img src="${pagina(e, 1)}" alt="Portada de ${e.num}" loading="lazy"></button>
-  <h3>${e.titulo}</h3><p>${e.num}<br>${e.fecha}</p><div class="pags"></div></li>`).join('')
+  <h3>${e.titulo}</h3><p>${e.num}<br>${e.fecha}</p></li>`).join('')
   + Array.from({ length: POR_AGREGAR }, (_, i) => `<li data-r style="--i:${(EDICIONES.length + i) % 4}">
   <span class="port pend"><span>Edición anterior</span><img src="img/logo.webp" alt=""><span>Portada por agregar</span></span>
   <h3>Portada por agregar</h3><p>Edición anterior<br>Fecha por agregar</p></li>`).join('');
-
-/* Busca en los datos de cada edición y dentro del texto de sus páginas */
-$('#q').addEventListener('input', ev => {
-  const q = norm(ev.target.value.trim()), palabras = q.split(/\s+/).filter(Boolean); let hay = 0;
-  $$('#muro li').forEach(li => {
-    const e = EDICIONES.find(x => x.id === li.dataset.id);
-    let ve = !q, pags = [];
-    if (q && e) {
-      const datos = norm([e.num, e.titulo, e.fecha, e.buscar].join(' '));
-      if (q.length > 2) pags = (window.TEXTOS?.[e.id] ?? []).flatMap((t, i) => t.includes(q) ? [i + 1] : []);
-      ve = palabras.every(p => datos.includes(p)) || pags.length > 0;
-    }
-    li.hidden = !ve; hay += ve; li.classList.add('ve');
-    if (e) $('.pags', li).innerHTML = pags.slice(0, 5).map(n => `<button data-leer="${e.id}" data-pag="${n}">Página ${n}</button>`).join('');
-  });
-  $('#nada').hidden = hay > 0;
-});
 
 /* Lector. En computadora las hojas giran; en el celular se deslizan con el dedo (tira con scroll-snap, sin 3D).
    Solo se cargan las páginas cercanas a la que se está leyendo y se sueltan las lejanas. */
@@ -107,7 +89,7 @@ mesa.addEventListener('click', e => {
 let x0 = 0, deslizo = false;
 pliego.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; deslizo = false; }, { passive: true });
 pliego.addEventListener('touchend', e => { if (dedo) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50 && !lector.classList.contains('amplia')) { deslizo = true; ir(pag + (d < 0 ? 1 : -1)); } });
-document.addEventListener('click', e => { const b = e.target.closest('[data-leer]'); if (b) leer(b.dataset.leer, +(b.dataset.pag ?? 1)); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-leer]'); if (b) leer(b.dataset.leer); });
 
 /* Inicio: la luz sigue al cursor; sin cursor, recorre sola los rostros */
 const coro = $('#inicio');
