@@ -7,7 +7,7 @@ $$('[data-ultima]').forEach(b => { b.textContent = `Leer ${ultima.num.replace('E
 /* Hemeroteca */
 $('#muro').innerHTML = EDICIONES.map((e, i) => `<li data-r style="--i:${i % 4}">
   <button class="port" data-leer="${e.id}" aria-label="${e.pdf ? 'Leer' : 'Ver'} ${e.num}: ${e.titulo}"><img src="${pagina(e, 1)}" alt="Portada de ${e.num}" loading="lazy"></button>
-  <h3>${e.titulo}</h3><p>${e.num}<br>${e.fecha}</p></li>`).join('')
+  <h3>${e.titulo}</h3><p>${e.num}${e.fecha ? `<br>${e.fecha}` : ''}</p></li>`).join('')
   + Array.from({ length: POR_AGREGAR }, (_, i) => `<li data-r style="--i:${(EDICIONES.length + i) % 4}">
   <span class="port pend"><span>Edición anterior</span><img src="img/logo.webp" alt=""><span>Portada por agregar</span></span>
   <h3>Portada por agregar</h3><p>Edición anterior<br>Fecha por agregar</p></li>`).join('');
@@ -23,7 +23,7 @@ function leer(id, n = 1) {
   const hojas = Array.from({ length: ed.paginas }, (_, i) => `<img data-src="${pagina(ed, i + 1)}" alt="Página ${i + 1} de ${ed.num}" draggable="false">`);
   if (!ed.pdf) hojas.splice(1, 0, null);
   total = hojas.length;
-  $('#l-tit').textContent = ed.num; $('#l-sub').textContent = `${ed.titulo} · ${ed.fecha}`;
+  $('#l-tit').textContent = ed.num; $('#l-sub').textContent = [ed.titulo, ed.fecha].filter(Boolean).join(' · ');
   $('#l-pdf').hidden = !ed.pdf; if (ed.pdf) $('#l-pdf').href = ed.pdf;
   $('#l-r').max = total;
   pliego.innerHTML = hojas.map((h, i) => `<div class="pg${h ? '' : ' vacia'}" style="z-index:${total - i}">${h ?? '<b>Edición completa por agregar</b><p>Cuando esté el PDF, aquí se podrán leer todas sus páginas.</p>'}</div>`).join('');
