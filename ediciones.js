@@ -5,8 +5,8 @@
    Si la portada no trae fecha, se omite "fecha".
    Sin "pdf", el sitio muestra solo la portada y avisa que falta la edición completa. */
 const EDICIONES = [
-  { id: 'edicion-10', num: 'Edición 10', fecha: 'Diciembre-enero', titulo: 'Cuando el Derecho no basta',
-    paginas: 1 },
+  { id: 'edicion-10', num: 'Edición 10', fecha: 'Noviembre-diciembre', titulo: 'Cuando el Derecho no basta',
+    paginas: 39, grande: true, pdf: 'ediciones/Voces-Legales-Edicion-10.pdf' },
   { id: 'edicion-9', num: 'Edición 9', fecha: 'Septiembre-octubre', titulo: 'Visión 2026',
     paginas: 37, grande: true, pdf: 'ediciones/Voces-Legales-Edicion-9.pdf' },
   { id: 'aniversario', num: 'Edición de aniversario', fecha: 'Agosto de 2026', titulo: 'Un año dando voz',
